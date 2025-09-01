@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hazo - Happiness App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #0d1117;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: 1px solid #1f2937;
+      position: sticky;
+      top: 0;
+      background: #0d1117;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #41ffe9;
+    }
+.logo img {
+  height: 40px;   /* Adjust size of logo */
+  width: auto;
+}
+    .logo span {
+      background: #c800de;
+      color: white;
+      font-size: 0.7rem;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      animation: slowBlink 2.5s infinite ease-in-out;
+    }
+   @keyframes slowBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+   /* Nav container */
+nav {
+  display: flex;
+  gap: 20px;
+  margin-right: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #1cffe5;
+}
+   .download-btn {
+  background: #1cffe5;
+  border: none;
+  padding: 10px 20px;
+  color: rgb(0, 0, 0);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  display: inLine-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  animation: pulseBlink 2.5s infinite ease-in-out;
+  transition: 0.3s;
+   }
+   /* Mobile specific classes */
+.mobile-hide {
+    display: block;
+}
+
+.mobile-show {
+    display: none; /* Hidden by default, shown on small screens */
+}
+
+/* Hide download button only on mobile phones */
+@media (max-width: 480px) {
+  .download-btn {
+    display: none !important;
+  }
+}
+
+
+.download-btn:hover {
+  background: #1cffe5;
+}
+
+/* Slow button blink */
+@keyframes pulseBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #1cffe5, 0 0 20px #1cffe5;
+    
+    
+    
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: none;
+  }
+}
+
+/* Icon bounce animation */
+.icon {
+  display: inline-block;
+  animation: bounce 1.8s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .left {
+      flex: 1 1 500px;
+      padding: 20px;
+    }
+    .left h1 {
+      font-size: 2.5rem;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    /* Mobile view adjustments */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;   /* smaller size for neat look */
+    line-height: 1.4;
+    text-align: center;  /* ensure centered */
+    padding: 0 15px;     /* give breathing space */
+  }
+}
+   
+    
+    .left h1 span {
+      color: #4ff7e3;
+    }
+    .left p {
+      font-size: 1rem;
+      color: #ccc;
+      margin-bottom: 30px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e83aff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-right: 10px;
+       white-space: nowrap; /* keep text in one line */
+       animation: blinkGlow 1.5s infinite;
+}
+
+/* Blinking Glow Effect */
+@keyframes blinkGlow {
+  0% { 
+    background: #a952e7; 
+    box-shadow: 0 0 5px #6a0dad;
+  }
+  25% { 
+    background: #e13e8a; 
+    box-shadow: 0 0 15px #ff0077; 
+  }
+  50% { 
+    background: #00eaff; 
+    box-shadow: 0 0 15px #00eaff; 
+  }
+  75% { 
+    background: #f5bd45; 
+    box-shadow: 0 0 15px #ffae00; 
+  }
+  100% { 
+    background: #fe4e09; 
+    box-shadow: 0 0 5px #6a0dad;
+  }
+}
+
+
+
+.badge-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+/* Mobile view */
+@media (max-width: 600px) {
+  .badge-container {
+    overflow-x: auto;  /* allow scroll if too long */
+  }
+}
+   
+
+    .btn {
+      background: #42fff6;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      color: #000;
+      animation: pulseBlink 2.5s infinite ease-in-out;
+  transition: 0.3s;
+    }
+    /* Slow button blink */
+@keyframes pulseBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #1cffe5, 0 0 20px #1cffe5;
+    
+    
+    
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: none;
+  }
+}
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .features {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px;
+      font-size: 0.95rem;
+    }
+    .features div {
+      text-align: center;
+    }
+.right img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  padding: 6px; /* space for gradient border */
+  background: linear-gradient(270deg, #ff4d4d, #ffa500, #00c4a7, #4d79ff, #ff4d4d);
+  background-size: 600% 600%;
+  animation: rainbowBorder 4s linear infinite;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Animate gradient background */
+@keyframes rainbowBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.right {
+  position: relative;
+  flex: 1 1 400px;   /* Makes it responsive with flexbox */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.right img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;        /* rounded corners like screenshot */
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.25);
+  object-fit: cover;
+}
+
+/* Emoji badges on corners */
+.side-emoji {
+  position: absolute;
+  font-size: 1.6rem;
+  background: #00c4a7;     /* circle background */
+  color: #fff;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Corner placements */
+.top-left { top: -15px; left: -15px; }
+.top-right { top: -15px; right: -15px; }
+.bottom-left { bottom: -15px; left: -15px; }
+.bottom-right { bottom: -15px; right: -15px; }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .right {
+    flex: 1 1 100%;
+    margin-top: 30px;
+  }
+
+  .side-emoji {
+    font-size: 1.2rem;
+    padding: 6px;
+  }
+}
+
+
+
+
+
+
+
+
+/* Bounce animation */
+@keyframes bounceSide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .features {
+        justify-content: center;
+      }
+    }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .features {
+    justify-content: center;
+  }
+
+  .hero-image {
+    margin-top: 40px;
+  }
+}
+
+.what-exactly h2 .teal {
+  background: linear-gradient(
+    90deg, 
+    #58ffec, 
+    #a855f7, 
+    #ff3af0, 
+    #f6ff00, 
+    #ff7b00
+  );
+  background-size: 300% 300%;
+
+  /* Standard + WebKit */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  /* Transparent text fill */
+  color: transparent; /* standard */
+  -webkit-text-fill-color: transparent; /* safari/chrome */
+
+  animation: rainbowGlow 3s linear infinite, textBlink 1.5s ease-in-out infinite;
+}
+
+
+
+
+@keyframes textBlink {
+  0%, 100% {
+    text-shadow: 0 0 10px #58ffec, ;
+    opacity: 1;
+  }
+  50% {
+    text-shadow: 0 0 15px #f6ff00, ;
+    opacity: 0.7;
+  }
+}
+
+
+
+
+.what-exactly .intro {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+.highlight {
+  background: #2d3748;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #a855f7;
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #1f2937;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+  width: 50px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: #58ffec;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+
+/* why  download hazo */
+ section {
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+
+    }
+section h2 span.teal {
+  background: linear-gradient(
+    90deg, 
+    #58ffec, 
+    #a855f7, 
+    #ff3af0, 
+    #f6ff00, 
+    #ff7b00
+  );
+  background-size: 300% 300%;
+
+  /* Standard + WebKit */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  /* Transparent text fill */
+  color: transparent; /* standard */
+  -webkit-text-fill-color: transparent; /* safari/chrome */
+
+  animation: rainbowGlow 3s linear infinite, textBlink 1.5s ease-in-out infinite;
+}
+
+
+@keyframes rainbowGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes textBlink {
+  0%, 100% {
+    text-shadow: 0 0 10px #58ffec, ;
+    opacity: 1;
+  }
+  50% {
+    text-shadow: 0 0 15px #f6ff00,;
+    opacity: 0.7;
+  }
+}
+
+    section h2 span.teal {
+      color: #00f5d4;
+    }
+    section h2 span.purple {
+      color: #a855f7;
+    }
+
+    section p {
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto 40px;
+      font-size: 1.1rem;
+    }
+
+    /* Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+/* features section */
+ section {
+       padding: 50px 20px;
+      
+    }
+      section h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    section h2 span.teal {
+      color: #00f5d4;
+    }
+    section h2 span.purple {
+      color: #a855f7;
+    }
+
+    section p {
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      font-size: 1.1rem;
+    }
+    @media (max-width: 768px) {
+  section p {
+    text-align: center;
+  }
+}
+
+    /* Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+
+
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .testimonial-card {
+      background: #1c2541;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+   
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+    .testimonial-card p {
+      font-size: 0.95rem;
+      margin: 15px 0;
+    }
+    .testimonial-user {
+      display: flex;
+      align-items: center;
+      margin-top: 15px;
+    }
+    .testimonial-user img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .testimonial-user div {
+      font-size: 0.9rem;
+    }
+    .stars {
+      color: gold;
+      font-size: 1.2rem;
+    }
+
+    /* CTA Section */
+    .cta {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(90deg, #1c2541, #3a506b);
+    }
+    .cta h2 {
+      font-size: 2rem;
+    }
+    .cta span {
+      color: #48fef2;
+    }
+   .cta span {
+  background: linear-gradient(
+    90deg, 
+    #58ffec, 
+    #a855f7, 
+    #ff3af0, 
+    #f6ff00, 
+    #ff7b00
+  );
+  background-size: 300% 300%;
+
+  /* Standard + WebKit */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  /* Transparent text fill */
+  color: transparent; /* standard */
+  -webkit-text-fill-color: transparent; /* Chrome/Safari */
+
+  animation: rainbowGlow 3s linear infinite, textBlink 1.5s ease-in-out infinite;
+}
+
+    .cta p {
+      margin: 20px auto;
+      max-width: 650px;
+      font-size: 1rem;
+    }
+ .cta p {
+  margin: 20px auto;
+  max-width: 650px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #88faf8; /* keep text white */
+
+  
+  animation: outlineBlink 2s linear infinite;
+}
+   .cta button {
+      background: #4dfff9;
+      color: #000;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      animation: pulseBlink 2.5s infinite ease-in-out;
+  transition: 0.3s;
+    }
+    /* Slow button blink */
+@keyframes pulseBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #1cffe5, 0 0 20px #1cffe5;
+    
+    
+    
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: none;
+  }
+}
+
+    .cta button:hover {
+      background: #4ffff6;
+    }
+    .cta-icons {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+/* Footer Styles */
+footer {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #cbd5e1;
+  padding: 60px 10%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  font-family: "Inter", sans-serif;
+}
+
+footer .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+footer .logo span {
+  background: #a855f7;
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+footer p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+footer h3 {
+  color: #f1f5f9;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer ul li {
+  margin-bottom: 10px;
+}
+
+footer ul li a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+
+
+
+footer {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #cbd5e1;
+  padding: 60px 10% 20px;   /* ⬅️ reduced bottom padding */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  font-family: "Inter", sans-serif;
+}
+
+.footer-bottom {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 20px;       /* less gap above */
+  padding: 5px 0 0;      /* ⬅️ removed bottom padding */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .footer-bottom {
+    font-size: 0.8rem;
+    margin-top: 15px;
+    padding: 8px 0 0;   /* ⬅️ no bottom padding */
+  }
+}
+
+
+
+/* Responsive */
+@media(max-width: 768px) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 40px 6%;
+  }
+}
+
+@media(max-width: 480px) {
+  footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  footer .logo {
+    justify-content: center;
+  }
+}
+
+   
+    /* Responsive */
+    @media(max-width: 768px) {
+      nav { display: none; }
+      .hero h1 { font-size: 2rem; }
+    }
+   
+   
+  
+    .emoji-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .emoji {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatDown 6s linear infinite;
+  opacity: 0.1; /* start faint */
+  transition: opacity 0.3s ease; /* smooth fade */
+}
+    
+    @keyframes floatDown {
+      0% {
+        top: -50px;
+        opacity: 0.7;
+      }
+      100% {
+        top: 100%;
+        opacity: 0.3;
+      }
+    }
+
+
+
+/* Default desktop spacing */
+section {
+  padding: 80px 20px;   /* top/bottom 80px, left/right 20px */
+}
+
+/* Tablet view */
+@media (max-width: 768px) {
+  section {
+    padding: 50px 15px;   /* reduce padding */
+  }
+}
+
+/* Mobile view */
+@media (max-width: 480px) {
+  section {
+    padding: 30px 10px;   /* compact spacing */
+  }
+
+  h1, h2, h3 {
+    margin: 10px 0;  /* reduce heading gaps */
+  }
+
+  p {
+    margin: 8px 0;   /* reduce paragraph gaps */
+  }
+}
+/* Remove double spacing between sections */
+#home {
+  padding-bottom: 40px;   /* reduce bottom space of home */
+}
+
+#what-exactly {
+  margin-top: 0;          /* remove extra top margin */
+  padding-top: 40px;      /* keep balanced spacing */
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  #home {
+    padding-bottom: 25px;
+  }
+  #what-exactly {
+    padding-top: 25px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #home {
+    padding-bottom: 15px;
+  }
+  #what-exactly {
+    padding-top: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  #home {
+    padding-bottom: 10px;
+  }
+  .what-exactly {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #home {
+    padding-bottom: 15px;
+  }
+  .what-exactly {
+    padding-top: 15px;
+  }
+}
+
+:root { --accent: #58ffec; }
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: #e5e7eb;
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .25s ease-in-out;
+}
+
+/* Hover underline */
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---- Blinking animation ---- */
+@keyframes blinkLine {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Apply blinking when this page is active */
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  animation: blinkLine 0.7s steps(2, start) 3; /* blinks 3 times */
+}
+
+
+
+  </style>
+</head>
+<body>
+<div class="emoji-container">
+   <span class="emoji">🤣</span>
+   <span class="emoji">😂</span>
+   <span class="emoji">😅</span>
+</div>
+
+
+  <!-- Navbar -->
+  <header>
+ <div class="logo"> <img src="images/logo.png" alt="logo" /> 
+  <span>NEW!</span> </div> 
+  <nav> 
+    
+    <a href="#home">Home</a> 
+    <a href="#features">Features</a> 
+    <a href="#reviews">Reviews</a>
+  </nav>
+  <a href="https://play.google.com/store/apps/details?id=com.app.hazoapp" target="_blank">
+  <button class="btn download-btn">Download App ⬇️</button> 
+  </a>
+</header>
+
+  
+
+
+<body>
+  <div class="container" id="home">
+    <!-- Left section -->
+    <div class="left">
+      <div>
+        <span class="badge">🎉 Just Launched!</span>
+        <span class="badge">📱 Free Android App</span>
+      </div>
+      <h1>
+        The <span class="highlight">Happiness App</span> <br>
+        That Delivers Daily <br>
+        <span>Doses of Joy! ✨</span>
+      </h1>
+      <p>
+        <strong>Hazo is THE entertainment app</strong> that curates the funniest memes, viral videos, 
+        and mood-boosting content. Get your daily laugh therapy delivered fresh to your Android! 📱✨
+      </p>
+      <a href="https://play.google.com/store/apps/details?id=com.app.hazoapp" class="btn">Download Free App ⬇️</a>
+
+      <div class="features">
+        <div><strong>NEW</strong><br>Fresh Launch 🔥</div>
+        <div><strong>FREE</strong><br>No Ads 💰</div>
+        <div><strong>24/7</strong><br>Fun Content 🎭</div>
+      </div>
+    </div>
+
+    <!-- Right section -->
+    <div class="right">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="People laughing">
+      <span class="side-emoji top-left">😂</span>
+      <span class="side-emoji top-right">🚀</span>
+      <span class="side-emoji  bottom-left">✨</span>
+      <span class="side-emoji  bottom-right">🔥</span>
+    </div>
+  </div>
+
+ <!-- Section: What is Hazo -->
+  <section class="what-exactly" id="features">
+  <h2>What Exactly Is <span class="teal">Hazo?</span> 🤯</h2>
+  <p class="intro">
+    <span class="highlight">Hazo is your personal happiness curator!</span>  
+    We scour the internet for the most hilarious memes, viral TikToks, funny tweets, cute animal videos, 
+    and mood-lifting content, then serve it up in bite-sized doses perfect for instant smiles.  
+    Think of it as your daily vitamin… but for happiness! 💊😍
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <img src="images/skit.png" alt="skit" />
+      <h3>Daily Meme Drops</h3>
+      <p>Fresh memes delivered every morning to kickstart your day with laughter! 😂</p>
+    </div>
+
+    <div class="card">
+      <img src="images/video.png" alt="video" />
+      <h3>Viral Video Feed</h3>
+      <p>Trending videos that are guaranteed to make you laugh out loud! 🎥</p>
+    </div>
+
+    <div class="card">
+      <img src="images/moodboost.png" alt="moodboost" />
+      <h3>Mood-Based Content</h3>
+      <p>Tell us your mood and we'll serve content that hits just right! ✨</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section: Why Download -->
+ <section>
+    <h2>Why Download <span class="teal">Right Now?</span> ⚡</h2>
+    <p>Be among the first to experience the future of entertainment apps on Android! 🚀 ✨</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">🏆</div>
+        <h3>Early Adopter Benefits</h3>
+        <p>Get exclusive access to premium features, special content drops, and be part of shaping Hazo’s future as a founding user! You’re basically a VIP! ✨</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⏰</div>
+        <h3>Launch Week Special 🎁</h3>
+        <p>Download this week and unlock unlimited content forever – completely FREE! No ads, no limits, just pure happiness! 🎉💕</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Be The Trendsetter 🌟</h3>
+        <p>Tell your friends you discovered the next big thing FIRST! Share content and build your happiness network early. 🔥</p>
+      </div>
+    </div>
+  </section>
+  <!-- Section: Features -->
+ <section>
+    <h2>Features That’ll Make You <span class="teal">Smile</span> 😊✨</h2>
+    <p>Everything you need for instant mood boosts, daily laughs, and stress-free entertainment! 🥳🎭</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Instant Mood Boost</h3>
+        <p>Feeling down? Get an instant smile with our "Emergency Laugh" button! It’s like magic! 😍✨</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔥</div>
+        <h3>Trending Memes Daily</h3>
+        <p>Stay ahead with daily drops of the internet’s funniest content! Meme royalty awaits 👑😂</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎬</div>
+        <h3>Bite-Sized Videos</h3>
+        <p>Perfect 30-second videos for quick laughs during coffee breaks or commutes. Portable fun! 🚀</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">💜</div>
+        <h3>Share The Joy</h3>
+        <p>Found something hilarious? Share it instantly and spread the happiness! 🌸💕</p>
+      </div>
+    </div>
+
+
+  <!-- Testimonials -->
+  <h2>Our Early Users Are Already <span>Obsessed!</span> 💕🤩</h2>
+  <section class="testimonials" id="reviews">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"OMG finally an app that gets it! I’ve been in beta for 2 weeks and I’m literally addicted. The memes hit different and I’ve shared like 20 videos already! My friends think I’m hilarious now! 😂🔥"</p>
+      <div class="testimonial-user">
+        <img src="images/user-girl.png" alt="user">
+        <div><strong>Devi.T.</strong><br><small>Beta Tester · Day 1 User</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Downloaded yesterday and already told my whole group chat about it. The mood-based content is genius - it somehow ALWAYS knows what I need to see! It’s like mind reading but fun! 😍😂"</p>
+      <div class="testimonial-user">
+        <img src="images/boy-user.jpg" alt="user">
+        <div><strong>Dinesh.T.</strong><br><small>Early Adopter · Consultant</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"This app literally saved my Monday morning! Had the worst start to my week and Hazo turned it around in 5 minutes. I’m telling EVERYONE about this! Pure magic! ✨🔥"</p>
+      <div class="testimonial-user">
+        <img src="images/sushma.png" alt="user">
+        <div><strong>Sushma.M.</strong><br><small>Launch Week User · Student</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <p>🚀 Limited Time - Launch Week Only! 🎁</p>
+    <h2>Ready to Join the <span>Happiness Revolution?</span> 💖</h2>
+    <p>Download Hazo now on your Android device and get instant access to unlimited content, zero ads, and exclusive early adopter perks. Your daily dose of joy is just one tap away!</p>
+    <a href="https://play.google.com/store/apps/details?id=com.app.hazoapp" target="_blank">
+    <button>Download for Android 📲</button>
+    </a>
+    <div class="cta-icons">
+      <span>✅ 100% Free</span>
+      <span>🚫 No Ads</span>
+      <span>⚡ Instant Access</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+       <div class="logo">
+  <img src="images/logo.png" alt="logo" />
+  <span>NEW!</span>
+</div>
+      <p>The happiness app that’s changing how people discover joy on Android 🌍</p>
+    </div>
+    <div>
+      <h3>Download 📲</h3>
+      <ul>
+        <li><a class="nav-link" href="https://play.google.com/store/apps/details?id=com.app.hazoapp">Android App</a></li>
+        <li><a class="nav-link" href="https://play.google.com/store/apps/details?id=com.app.hazoapp">Google Play Store</a></li>
+        <li><a class="nav-link" href="#">APK Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Support 🛠</h3>
+      <ul>
+        
+        <li><a class="nav-link" href="help-center.html">Help center</a></li>
+        <li><a class="nav-link" href="contact-us.html">contact us</a></li>
+        <li><a class="nav-link" href="community.html">community</a></li>
+        <li><a class="nav-link" href="feedback.html">Feedback</a></li>
+        
+      </ul>
+    </div>
+    <div>
+      <h3>Company 🏢</h3>
+      <ul>
+       <li><a class="nav-link" href="about-us.html">About Us</a></li>
+       <li><a class="nav-link" href="launch-blog.html">Launch Blog</a></li>
+       <li><a class="nav-link" href="join-team.html">Join Our Team</a></li>
+       <li><a class="nav-link" href="privacy.html">Privacy Policy</a></li>
+
+      </ul>
+    </div>
+  </footer>
+
+
+  <div class="footer-bottom">
+    © 2025 Hazo. All rights reserved. Made with 💜 for happiness lovers everywhere ✨
+  </div>
+  
+  <script>
+const emojis = ["🤣", "😂", "😅"];
+const container = document.querySelector(".emoji-container");
+
+function createEmoji() {
+  const emoji = document.createElement("span");
+  emoji.classList.add("emoji");
+  emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  emoji.style.left = Math.random() * 100 + "vw";
+  emoji.style.animationDuration = (3 + Math.random() * 5) + "s";
+  container.appendChild(emoji);
+
+  setTimeout(() => {
+    emoji.remove();
+  }, 8000);
+}
+
+// spawn emojis
+setInterval(createEmoji, 1500);
+
+// 👇 scroll visibility effect
+let scrollTimeout;
+window.addEventListener("scroll", () => {
+  // when scrolling → make emojis visible
+  document.querySelectorAll(".emoji").forEach(e => {
+    e.style.opacity = 0.6; // semi-transparent visible
+  });
+
+  // after user stops scrolling → fade out
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => {
+    document.querySelectorAll(".emoji").forEach(e => {
+      e.style.opacity = 0.1; // very faint when idle
+    });
+  }, 500); // 0.5s after scroll stops
+});
+</script>
+
+</body>
+</html>

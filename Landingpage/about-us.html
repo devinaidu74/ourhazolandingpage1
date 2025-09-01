@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #000000;
+      background: linear-gradient(135deg, #ffdc68, #f75590, #51f9ff);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg,  #f75590, #51f9ff);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #000000;
+    }
+
+    .hero img {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Section Styles */
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 60px 20px;
+      flex-wrap: wrap;
+    }
+
+    .section img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+    }
+
+    .section-text {
+      flex: 1;
+    }
+
+    .section-text h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .section-text p {
+      font-size: 1rem;
+      color: #000000;
+    }
+
+    /* Team Section */
+    .team {
+      background: linear-gradient(135deg, #ff6868, #5568f7, #c2ff51);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .team h2 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .team-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .team-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .team-card p {
+      font-size: 0.95rem;
+      color: #000000;
+    }
+    .footer-bottom {
+  background: #111;
+  color: #ffffff;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 0.95rem;
+}
+
+/* ✅ Responsive text size */
+@media (max-width: 768px) {
+  .footer-bottom {
+    font-size: 0.85rem;
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-bottom {
+    font-size: 0.8rem;
+    padding: 10px 6px;
+  }
+}
+
+
+    /* Responsive Fixes */
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 40px 15px;
+      }
+
+      .section-text h2 {
+        font-size: 1.6rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>About Us</h1>
+      <p>Socylide Private Limited is a young and ambitious startup driven by curiosity, creativity, and the belief that technology should make life simpler and more connected.</p>
+      
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="section container">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600" alt="Mission Image">
+    <div class="section-text">
+      <h2>Our Mission</h2>
+      <p>Our mission is to empower individuals and businesses with smart, user-friendly solutions that inspire growth and innovation. We aim to take bold ideas from vision to reality, making a lasting impact in everything we create.</p>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="section container" style="flex-direction: row-reverse;">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" alt="Story Image">
+    <div class="section-text">
+      <h2>Our Story</h2>
+      <p>Socylide Private Limited is an Indian private company incorporated in March 2024, engaged in other information service activities and is an early-stage startup focused on developing a mobile application. </p>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team">
+    <div class="container">
+      <h2>Meet Our Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="images/gowtham.png" alt="Gowtham">
+          <h3>Gowtham Tayyala</h3>
+          <p>CEO & Founder</p>
+        </div>
+        <div class="team-card">
+          <img src="images/girl-ceo.png" alt="Sindhuja">
+          <h3>Sindhuja Mandala</h3>
+          <p>CEO & Founder</p>
+        </div>
+        <div class="team-card">
+          <img src="images/user-ceo.png" alt="Shajad">
+          <h3>Shaik Shajad</h3>
+          <p>Software Engineer</p>
+        </div>
+        <div class="team-card">
+          <img src="images/user-girl.png" alt="Devi">
+          <h3>Taneni Devi</h3>
+          <p>Software Engineer</p>
+        </div>
+        
+        
+
+  </section>
+
+  <footer>
+    <div class="footer-bottom">
+    <p>© Socylide Private Limited 2024. All rights reserved.</p>
+  </div>
+  </footer>
+
+</body>
+</html>

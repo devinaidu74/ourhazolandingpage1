@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hazo Help Center</title>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <style>
+    :root{
+      --accent1:#6a11cb;
+      --accent2:#2575fc;
+      --card-bg:#fff;
+      --muted:#555;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;padding:20px;
+      font-family:Inter,system-ui,Arial,sans-serif;
+      background: linear-gradient(135deg,#f6d365,#fda085 0%, #fbc2eb 50%, #a6c1ee 100%);
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .wrap{max-width:900px;width:100%}
+    .card{
+      background:var(--card-bg);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 10px 30px rgba(16,24,40,.12);
+    }
+    h1{margin:0 0 10px;color:var(--accent1)}
+    p.lead{margin:0 0 20px;color:var(--muted)}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form .full{grid-column:1/-1}
+    label{font-size:14px;font-weight:600;margin-bottom:4px;display:block}
+    input,textarea,button{
+      width:100%;padding:10px;border-radius:8px;
+      border:1px solid #e0e0e0;font-size:14px;
+    }
+    textarea{min-height:100px;resize:vertical}
+    button{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#fff;border:0;cursor:pointer;font-weight:600;
+      transition:.2s;
+    }
+    button:hover{opacity:.9}
+    .msg{margin-top:10px;font-weight:600}
+    .success{color:rgb(90, 255, 90)}
+    .error{color:crimson}
+    .faq{margin-top:20px;display:grid;gap:10px}
+    .faq details{background:#fafafa;border-radius:10px;padding:12px;border:1px solid #f0f0f0}
+    .faq summary{font-weight:600;cursor:pointer}
+    @media(max-width:700px){form{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Hazo Help Center</h1>
+      <p class="lead">Send us a message — you’ll get an instant confirmation email and we’ll reply soon.</p>
+
+      <!-- Contact form -->
+      <form id="helpForm">
+        <div>
+          <label>Your Name</label>
+          <input type="text" name="from_name" required />
+        </div>
+        <div>
+          <label>Your Email</label>
+          <input type="email" name="reply_to" required />
+        </div>
+        <div class="full">
+          <label>Subject</label>
+          <input type="text" name="subject" placeholder="Optional" />
+        </div>
+        <div class="full">
+          <label>Your Message</label>
+          <textarea name="message" minlength="10" required></textarea>
+        </div>
+        <div class="full">
+          <button id="sendBtn" type="submit">Send Message</button>
+          <div id="status" class="msg" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <!-- FAQ -->
+      <div class="faq">
+        <details><summary>What is Hazo?</summary><p>Hazo is a HappyZone — a platform for memes, skits, and short flicks to relax and connect.</p></details>
+        <details><summary>How do I reset my password?</summary><p>Open the app → Settings → Account → Reset password. You’ll get an email with a reset link.</p></details>
+        <details><summary>When will I get a reply?</summary><p>We respond within 24–48 hours. Add "URGENT" in subject for high-priority issues.</p></details>
+        <details><summary>How can I become a creator?</summary><p>Go to "Join Our Team" in the app or message us here for onboarding.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Replace with your EmailJS IDs
+    const PUBLIC_KEY = "U4eQQqQY0LJ1aTins";
+    const SERVICE_ID = "service_5qvvnn9";
+    
+    const TEMPLATE_ID_AUTOREPLY = "template_4e9j846";
+
+    emailjs.init(PUBLIC_KEY);
+
+    const form = document.getElementById("helpForm");
+    const statusEl = document.getElementById("status");
+    const sendBtn = document.getElementById("sendBtn");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      statusEl.textContent = "";
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+
+      // 1) Send to owner
+      emailjs.sendForm(service_5qvvnn9,form)
+        .then(() => {
+          // 2) Send auto-reply
+          const formData = new FormData(form);
+          return emailjs.send(service_5qvvnn9, template_4e9j846, {
+            to_name: formData.get("from_name"),
+            to_email: formData.get("reply_to"),
+            from_name: "Hazo Support",
+            subject: formData.get("subject") || "Help Center Message",
+            message: formData.get("message"),
+            reply_to: formData.get("reply_to")
+          });
+        })
+        .then(() => {
+          statusEl.textContent = "✅ Message sent! A confirmation email has been sent to you.";
+          statusEl.className = "msg success";
+          form.reset();
+        })
+        .catch((err) => {
+          console.error("EmailJS error", err);
+          statusEl.textContent = "❌ Failed to send. Please check console & EmailJS IDs.";
+          statusEl.className = "msg error";
+        })
+        .finally(() => {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Send Message";
+        });
+    });
+  </script>
+</body>
+</html>
